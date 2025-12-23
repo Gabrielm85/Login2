@@ -9,6 +9,15 @@
 <link href="./css/login/login.css" rel="stylesheet">
 </head>
 <style>
+
+#CreateLogin {
+display: flex;
+flex-direction: column;  /* ✅ VERTICAL SIEMPRE */
+align-items: center;     /* ✅ Centrado */
+gap: 1.5 rem;            /* ✅ Espacio entre elementos */
+text-align: center;
+}
+
 #ButtomSession {
 padding-left: 2.5rem;
 padding-right: 2.5rem;
@@ -24,59 +33,30 @@ color: red;
 width: 200px;
 }
 
+/* FONDO FIJO A TODA LA PANTALLA - NUEVO */
+#intro-example {
+/* Altura completa de la ventana */
+height: 100vh;
+min-height: 100vh;
+
+/* Fondo fijo que cubre toda la pantalla */
+background-image: url("https://sacyp.mx/public/BackRound.png");
+background-size: cover;      /* Cubre toda el área */
+background-position: center; /* Centrado */
+background-repeat: no-repeat;
+background-attachment: fixed; /* FIJO al hacer scroll */
+
+/* Para móviles (performance) */
+background-attachment: scroll;
+}
+
 .card-body {
 width: 400px !important;
 }
 
-/* Default height for small devices */
-#intro-example {
-height: 400px;
-}
-
-@media (min-width: 1028px) {
-#ButtomSession {
-width: 330px;
-height: 50x;
-}
-}
-
-/* Height for devices larger than 992px */
-@media (min-width: 830px) {
-#intro-example {
-height: 650px;
-background-image: url("https://sacyp.mx/public/BackRound.png");
-}
-}
-@media (min-width: 1800px) {
-#intro-example {
-height: 916px;
-background-image: url("https://sacyp.mx/public/BackRound.png");
-}
-}
-
-@media (min-width: 1921px) {
-#intro-example {
-height: 1000px;
-background-image: url("https://sacyp.mx/public/BackRound.png");
-}
-}
-
-@media (min-width: 1980px) {
-#intro-example {
-height: 1090px;
-background-image: url("https://sacyp.mx/public/BackRound.png");
-}
-}
-
+/* Media queries OPTIMIZADAS - solo ajustes menores */
 @media (max-width: 991px) {
-.card-body {
-height: 290px;
-}
-#intro-example {
-height: 677px;
-}
-
-.card{
+.card {
 top: -50px !important;
 }
 
@@ -84,7 +64,14 @@ top: -50px !important;
 width: 375px !important;
 height: 480px !important;
 }
+}
 
+/* Solo ajustes específicos para botón */
+@media (min-width: 1028px) {
+#ButtomSession {
+width: 330px;
+height: 50px;  /* ✅ Corregido */
+}
 }
 
 </style>
@@ -132,11 +119,12 @@ height: 480px !important;
                                         <!-- Checkbox -->
                                     </div>
 
-                                    <div id="CreateLogin" class="container-fluid text-center text-lg-start mt-4 pt-2">
-                                        <button id="ButtomSession" type="submit" data-mdb-button-init
-                                            data-mdb-ripple-init class="btn btn-primary btn-lg">
-                                            Inicio de sesion</button>
-                                        <a href="https://sacyp.mx/HelpDesk.php">Necesitas ayuda?</a>
+                                    <div id="CreateLogin" class="mt-4 pt-2">
+                                        <button id="ButtomSession" type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg">
+                                            Inicio de sesión
+                                        </button>
+                                        <a href="https://sacyp.mx/HelpDesk.php">¿Necesitas ayuda?</a>
+                                        </div>
                                     </div>
                                 </form>
                             </div>
